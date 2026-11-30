@@ -21,7 +21,7 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 		CantClose
 	}
 
-	public class ClockworkPartHingeController : MonoBehaviour, IPartDamageable, IPartSpeed {
+	public class ClockworkPartHingeController : MonoBehaviour, IPartDamageable, IPartSpeed, IPartTemperature {
 		public BaseStatusController[] StatusControls;
 		public Vector3 MinRotation = Vector3.zero;
 		public Vector3 MaxRotation = Vector3.zero;
@@ -50,6 +50,10 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 		public Dictionary<StatusType, float> SecondarySpeedModifiers { get; private set; }
 		#endregion
 
+		#region // IPartTemperature
+		public Dictionary<StatusType, float> TemperatureModifiers { get; private set; }
+		#endregion
+
 
 		private ClockworkHingeState _state = ClockworkHingeState.Close;
 		private ClockworkHingeError _currentError = ClockworkHingeError.None;
@@ -74,6 +78,11 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 			PrimarySpeedModifiers = new Dictionary<StatusType, float>();
 			SecondarySpeedModifiers = new Dictionary<StatusType, float>();
 			#endregion
+
+			#region // IPartTemperature initialize properties
+			TemperatureModifiers = new Dictionary<StatusType, float>();
+			#endregion
+
 
 			_currentRotation = transform.localEulerAngles;
 
@@ -189,6 +198,16 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 		}
 		#endregion
 
+		#region // IPartTemperature Methods
+		public void AddTemperatureModifier(StatusType type, float value) {
+			TemperatureModifiers[type] = value;
+		}
+
+		public void RemoveTemperatureModifier(StatusType type) {
+			TemperatureModifiers.Remove(type);
+		}
+		#endregion
+
 
 		private void UpdateOpening() {
 			float openSpeed = GetOpenSpeed();
@@ -199,10 +218,11 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 				ClearFailure(ClockworkHingeError.CantOpen);
 			}
 
-				Vector3 targetRotation = Reverse ? MinRotation : MaxRotation;
+			Vector3 targetRotation = Reverse ? MinRotation : MaxRotation;
 
 			UpdateRotation(targetRotation, openSpeed);
 			IfAtTargetRotation(targetRotation, ClockworkHingeState.Open, Opened);
+			TemperatureHelpers.UpdateTemperatureFromModifiers(this, StatusControls);
 		}
 
 		private void UpdateClosing() {
@@ -214,10 +234,11 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 				ClearFailure(ClockworkHingeError.CantClose);
 			}
 
-				Vector3 targetRotation = Reverse ? MaxRotation : MinRotation;
+			Vector3 targetRotation = Reverse ? MaxRotation : MinRotation;
 
 			UpdateRotation(targetRotation, closeSpeed);
 			IfAtTargetRotation(targetRotation, ClockworkHingeState.Close, Closed);
+			TemperatureHelpers.UpdateTemperatureFromModifiers(this, StatusControls);
 		}
 
 		private void UpdateRotation(Vector3 target, float speed) {
@@ -253,7 +274,7 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 					return CurrentPrimarySpeed * modifier;
 			}
 
-			return SpeedModifierHelper.GetPrimarySpeed(this);
+			return SpeedHelpers.GetPrimarySpeed(this);
 		}
 
 		private float GetCloseSpeed() {
@@ -262,7 +283,7 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 					return CurrentSecondarySpeed * modifier;
 			}
 
-			return SpeedModifierHelper.GetSecondarySpeed(this);
+			return SpeedHelpers.GetSecondarySpeed(this);
 		}
 
 		private void SendFailure(ClockworkHingeError error) {

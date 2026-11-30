@@ -32,6 +32,20 @@ namespace Assets.scripts.Clockwork.Parts.Status {
 			OnUpdate();
 		}
 
+		public virtual void AddWithLimit(StatusType addType, float addValue, float limit) {
+			if (limit > 0 && CurrentValue + addValue > limit) {
+				CurrentValue = limit;
+				return;
+			}
+
+			if (limit < 0 && CurrentValue + addValue < limit) {
+				CurrentValue = limit;
+				return;
+			}
+
+			Add(addType, addValue);
+		}
+
 		public virtual void Add(StatusType addType, float addValue) {
 			if (addType == _type)
 				CurrentValue += addValue;

@@ -1,7 +1,7 @@
 ﻿using Assets.scripts.Clockwork.Parts.Interfaces;
 
 namespace Assets.scripts.Clockwork.Parts.Helpers {
-	public static class SpeedModifierHelper {
+	public static class SpeedHelpers {
 		public static float GetPrimarySpeed(IPartSpeed modSpeed) {
 			float newSpeed = modSpeed.CurrentPrimarySpeed;
 			foreach (float modifier in modSpeed.PrimarySpeedModifiers.Values)
