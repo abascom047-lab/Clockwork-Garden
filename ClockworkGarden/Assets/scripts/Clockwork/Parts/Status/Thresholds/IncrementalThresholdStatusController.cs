@@ -3,8 +3,7 @@
 namespace Assets.scripts.Clockwork.Parts.Status.Thresholds {
 	public class IncrementalThresholdStatusController : BaseStatusController {
 		protected float _increment;
-
-		private int _currentThreshold = 0;
+		protected int _currentThreshold = 0;
 
 		protected override void OnUpdate() {
 			int newThreshold = Mathf.FloorToInt(CurrentValue / _increment);

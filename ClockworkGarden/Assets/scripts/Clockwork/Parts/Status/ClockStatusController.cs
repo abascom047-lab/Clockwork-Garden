@@ -1,5 +1,6 @@
 ﻿using Assets.scripts.Clockwork.Parts.Interfaces;
 using Assets.scripts.Clockwork.Parts.Status.Thresholds;
+using System;
 
 namespace Assets.scripts.Clockwork.Parts.Status {
 	public class ClockStatusController : IncrementalThresholdStatusController {
@@ -8,11 +9,19 @@ namespace Assets.scripts.Clockwork.Parts.Status {
 
 		private const int START_THRESHOLD = 10;
 
+		public override void Add(StatusType addType, float addValue) {
+			base.Add(addType, addValue);
+			CurrentValue = MathF.Max(CurrentValue, 0);
+		}
+
 		protected override void OnStart() {
 			_type = StatusType.Clocking;
 			_increment = 10;
 			_partSpeed = GetComponent<IPartSpeed>();
 			_partTemperature = GetComponent<IPartTemperature>();
+
+			CurrentValue = _increment * START_THRESHOLD;
+			_currentThreshold = START_THRESHOLD;
 
 			base.OnStart();
 		}
