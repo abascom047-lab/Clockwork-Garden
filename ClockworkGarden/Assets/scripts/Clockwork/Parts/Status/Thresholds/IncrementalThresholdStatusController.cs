@@ -7,11 +7,7 @@ namespace Assets.scripts.Clockwork.Parts.Status.Thresholds {
 		private int _currentThreshold = 0;
 
 		protected override void OnUpdate() {
-			if (CurrentValue == _increment)
-				return;
-
 			int newThreshold = Mathf.FloorToInt(CurrentValue / _increment);
-
 			if (newThreshold == _currentThreshold)
 				return;
 

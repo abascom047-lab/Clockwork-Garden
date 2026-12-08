@@ -1556,6 +1556,7 @@ MonoBehaviour:
   - {fileID: 1652558619}
   - {fileID: 1652558620}
   - {fileID: 1652558616}
+  - {fileID: 1652558621}
   MinRotation: {x: -45, y: 0, z: 0}
   MaxRotation: {x: 0, y: 0, z: 0}
   Speed: 100
