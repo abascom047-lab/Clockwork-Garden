@@ -1,6 +1,6 @@
 ﻿namespace Assets.scripts.Clockwork.Parts.Status {
 	public class ManyThresholdStatusController : BaseStatusController {
-		protected int[] _thresholds;
+		protected float[] _thresholds;
 		protected bool _reverse = false;
 
 		private int _currentThreshold = 0;
@@ -34,7 +34,7 @@
 
 		protected virtual void ThresholdPassed(int index) { }
 
-		private bool IfPassedThreshold(int threshold, bool reverse) {
+		private bool IfPassedThreshold(float threshold, bool reverse) {
 			if (reverse && CurrentValue <= threshold)
 				return true;
 
