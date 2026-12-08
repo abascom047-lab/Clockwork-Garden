@@ -143,7 +143,6 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 		}
 		#endregion
 
-
 		#region // IPartSpeed Methods
 		public void SetSpeed(float newSpeed) {
 			SetPrimarySpeed(newSpeed);
@@ -199,7 +198,7 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 		#endregion
 
 		#region // IPartTemperature Methods
-		public void AddTemperatureModifier(StatusType type, float value) {
+		public void UpsertTemperatureModifier(StatusType type, float value) {
 			TemperatureModifiers[type] = value;
 		}
 

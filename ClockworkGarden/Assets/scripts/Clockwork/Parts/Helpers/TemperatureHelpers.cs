@@ -8,11 +8,11 @@ namespace Assets.scripts.Clockwork.Parts.Helpers {
 			if (partTemperature.TemperatureModifiers.Count == 0)
 				return 0f;
 
-			float temperature = 1f;
+			float temperature = 0f;
 			foreach(float modifier in partTemperature.TemperatureModifiers.Values)
-				temperature *= modifier;
+				temperature += modifier;
 
-			return temperature;
+			return temperature / partTemperature.TemperatureModifiers.Count;
 		}
 
 		public static void UpdateTemperatureFromModifiers(IPartTemperature partTemperature, BaseStatusController[] statusControls, float addValue = 10f) {

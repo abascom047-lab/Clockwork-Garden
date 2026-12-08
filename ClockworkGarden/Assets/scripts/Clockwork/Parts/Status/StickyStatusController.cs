@@ -9,7 +9,7 @@ namespace Assets.scripts.Clockwork.Parts.Status {
 
 		protected override void OnStart() {
 			_type = StatusType.Sticky;
-			_thresholds = new int[11] { 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
+			_thresholds = new float[11] { 0f, 10f, 20f, 30f, 40f, 50f, 60f, 70f, 80f, 90f, 100f };
 			_reverse = false;
 			_speedInterface = GetComponent<IPartSpeed>();
 

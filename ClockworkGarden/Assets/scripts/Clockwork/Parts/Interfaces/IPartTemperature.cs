@@ -5,7 +5,7 @@ namespace Assets.scripts.Clockwork.Parts.Interfaces {
 	public interface IPartTemperature {
 		Dictionary<StatusType, float> TemperatureModifiers { get; }
 
-		void AddTemperatureModifier(StatusType type, float value);
+		void UpsertTemperatureModifier(StatusType type, float value);
 		void RemoveTemperatureModifier(StatusType type);
 	}
 }
