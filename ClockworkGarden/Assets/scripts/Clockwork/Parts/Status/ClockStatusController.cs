@@ -14,8 +14,6 @@ namespace Assets.scripts.Clockwork.Parts.Status {
 			_partSpeed = GetComponent<IPartSpeed>();
 			_partTemperature = GetComponent<IPartTemperature>();
 
-			CurrentValue = START_THRESHOLD * _increment;
-
 			base.OnStart();
 		}
 

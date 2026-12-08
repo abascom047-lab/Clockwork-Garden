@@ -1,4 +1,6 @@
-﻿namespace Assets.scripts.Clockwork.Parts.Status.Thresholds {
+﻿using UnityEngine;
+
+namespace Assets.scripts.Clockwork.Parts.Status.Thresholds {
 	public class IncrementalThresholdStatusController : BaseStatusController {
 		protected float _increment;
 
@@ -8,29 +10,7 @@
 			if (CurrentValue == _increment)
 				return;
 
-			int newThreshold = _currentThreshold;
-			int safety = 0;
-			if (CurrentValue > _currentThreshold * _increment) {
-				while (CurrentValue > newThreshold * _increment) {
-					newThreshold++;
-
-					safety++;
-					if (safety > 9999)
-						break;
-				}
-
-				newThreshold--;
-			} else {
-				while (CurrentValue < newThreshold * _increment) {
-					newThreshold--;
-
-					safety++;
-					if (safety > 9999)
-						break;
-				}
-
-				newThreshold++;
-			}
+			int newThreshold = Mathf.FloorToInt(CurrentValue / _increment);
 
 			if (newThreshold == _currentThreshold)
 				return;

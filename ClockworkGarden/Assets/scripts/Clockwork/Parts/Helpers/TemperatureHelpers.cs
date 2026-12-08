@@ -12,7 +12,7 @@ namespace Assets.scripts.Clockwork.Parts.Helpers {
 			foreach(float modifier in partTemperature.TemperatureModifiers.Values)
 				temperature += modifier;
 
-			return temperature / partTemperature.TemperatureModifiers.Count;
+			return temperature;
 		}
 
 		public static void UpdateTemperatureFromModifiers(IPartTemperature partTemperature, BaseStatusController[] statusControls, float addValue = 10f) {
