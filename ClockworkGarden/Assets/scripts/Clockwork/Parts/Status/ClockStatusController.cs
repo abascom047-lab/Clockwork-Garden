@@ -14,6 +14,11 @@ namespace Assets.scripts.Clockwork.Parts.Status {
 			CurrentValue = MathF.Max(CurrentValue, 0);
 		}
 
+		public override void Set(StatusType setType, float newValue) {
+			base.Set(setType, newValue);
+			CurrentValue = MathF.Max(CurrentValue, 0);
+		}
+
 		protected override void OnStart() {
 			_type = StatusType.Clocking;
 			_increment = 10;
@@ -21,6 +26,8 @@ namespace Assets.scripts.Clockwork.Parts.Status {
 			_partTemperature = GetComponent<IPartTemperature>();
 
 			CurrentValue = _increment * START_THRESHOLD;
+			StartValue = CurrentValue;
+			DecaySpeed = 0f;
 			_currentThreshold = START_THRESHOLD;
 
 			base.OnStart();
