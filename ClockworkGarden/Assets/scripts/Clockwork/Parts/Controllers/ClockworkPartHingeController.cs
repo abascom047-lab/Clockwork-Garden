@@ -22,7 +22,6 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 	}
 
 	public class ClockworkPartHingeController : MonoBehaviour, IPartDamageable, IPartSpeed, IPartTemperature {
-		public BaseStatusController[] StatusControls;
 		public Vector3 MinRotation = Vector3.zero;
 		public Vector3 MaxRotation = Vector3.zero;
 		public float Speed = 100f;
@@ -58,6 +57,7 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 		private ClockworkHingeState _state = ClockworkHingeState.Close;
 		private ClockworkHingeError _currentError = ClockworkHingeError.None;
 
+		private BaseStatusController[] _statusControls;
 		private Vector3 _currentRotation = Vector3.zero;
 
 		private const float MIN_ROTATION_ALLOWED = -360f;
@@ -84,6 +84,7 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 			#endregion
 
 
+			_statusControls = GetComponents<BaseStatusController>();
 			_currentRotation = transform.localEulerAngles;
 
 			if (MinRotation.x < MIN_ROTATION_ALLOWED || MinRotation.y < MIN_ROTATION_ALLOWED || MinRotation.z < MIN_ROTATION_ALLOWED)
@@ -123,7 +124,7 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 
 		#region // IPartDamageable Methods
 		public void AddDamage(StatusType statusType, float damage) {
-			DamageableHelpers.AddDamage(StatusControls, statusType, damage);
+			DamageableHelpers.AddDamage(_statusControls, statusType, damage);
 		}
 
 		public void AddStatusCondition(IStatusCondition newCondition) {
@@ -221,7 +222,7 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 
 			UpdateRotation(targetRotation, openSpeed);
 			IfAtTargetRotation(targetRotation, ClockworkHingeState.Open, Opened);
-			TemperatureHelpers.UpdateTemperatureFromModifiers(this, StatusControls);
+			TemperatureHelpers.UpdateTemperatureFromModifiers(this, _statusControls);
 		}
 
 		private void UpdateClosing() {
@@ -237,7 +238,7 @@ namespace Assets.scripts.Clockwork.Parts.Controllers {
 
 			UpdateRotation(targetRotation, closeSpeed);
 			IfAtTargetRotation(targetRotation, ClockworkHingeState.Close, Closed);
-			TemperatureHelpers.UpdateTemperatureFromModifiers(this, StatusControls);
+			TemperatureHelpers.UpdateTemperatureFromModifiers(this, _statusControls);
 		}
 
 		private void UpdateRotation(Vector3 target, float speed) {
